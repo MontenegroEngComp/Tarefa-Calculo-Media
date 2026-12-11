@@ -29,7 +29,7 @@ public class CalculoMedia {
     static double lerNota(Scanner entrada, int posicao) {
         while (true) {
             System.out.print("Digite a " + posicao + "ª nota (0 a 10): ");
-            String texto = entrada.nextLine().replace("﻿", "").trim().replace(',', '.');
+            String texto = entrada.nextLine().replace("\uFEFF", "").trim().replace(',', '.');
 
             try {
                 double nota = Double.parseDouble(texto);
