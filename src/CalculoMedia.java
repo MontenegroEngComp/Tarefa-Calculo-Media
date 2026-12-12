@@ -7,6 +7,7 @@ public class CalculoMedia {
     private static final int QUANTIDADE_DE_NOTAS = 4;
     private static final double NOTA_MINIMA = 0.0;
     private static final double NOTA_MAXIMA = 10.0;
+    private static final String FORMATO_NUMERO = "[+-]?\\d*\\.?\\d+";
     private static final Locale PORTUGUES_BRASIL = Locale.forLanguageTag("pt-BR");
 
     public static void main(String[] args) {
@@ -31,15 +32,17 @@ public class CalculoMedia {
             System.out.print("Digite a " + posicao + "ª nota (0 a 10): ");
             String texto = entrada.nextLine().replace("\uFEFF", "").trim().replace(',', '.');
 
-            try {
-                double nota = Double.parseDouble(texto);
-                if (nota >= NOTA_MINIMA && nota <= NOTA_MAXIMA) {
-                    return nota;
-                }
-                System.out.println("A nota deve estar entre 0 e 10.");
-            } catch (NumberFormatException e) {
+            // O parseDouble também aceita textos como "7d" e "0x1p3", que não são notas.
+            if (!texto.matches(FORMATO_NUMERO)) {
                 System.out.println("Valor inválido. Digite um número, como 7 ou 8,5.");
+                continue;
             }
+
+            double nota = Double.parseDouble(texto);
+            if (nota >= NOTA_MINIMA && nota <= NOTA_MAXIMA) {
+                return nota;
+            }
+            System.out.println("A nota deve estar entre 0 e 10.");
         }
     }
 
