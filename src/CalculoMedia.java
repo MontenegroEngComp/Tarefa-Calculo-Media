@@ -7,7 +7,7 @@ public class CalculoMedia {
     private static final int QUANTIDADE_DE_NOTAS = 4;
     private static final double NOTA_MINIMA = 0.0;
     private static final double NOTA_MAXIMA = 10.0;
-    private static final Locale PORTUGUES_BRASIL = Locale.of("pt", "BR");
+    private static final Locale PORTUGUES_BRASIL = Locale.forLanguageTag("pt-BR");
 
     public static void main(String[] args) {
         try (Scanner entrada = new Scanner(System.in)) {
