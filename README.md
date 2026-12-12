@@ -13,11 +13,12 @@ Atividade de Java: um programa de terminal que lê quatro notas, calcula a médi
 
 ## Ambiente
 
-| Item | Versão validada |
+| Item | Versão |
 |---|---|
-| Java (JDK) | 21.0.13 |
+| Java (JDK) | 11 ou superior |
+| JDK usado nos testes | 21.0.13, com o código compilado também em modo de compatibilidade com o Java 11 (`--release 11`) |
 
-O programa usa só a biblioteca padrão do Java. Não há dependências para instalar. Qualquer JDK a partir da versão 19 compila o código.
+O programa usa só a biblioteca padrão do Java. Não há dependências para instalar. Em versões anteriores à 19, o console do Windows pode mostrar os acentos das mensagens trocados, sem afetar o resultado.
 
 ## Instalação
 
@@ -31,7 +32,7 @@ cd Tarefa-Calculo-Media
 Na raiz do projeto, compile e execute:
 
 ```powershell
-javac -d out src/CalculoMedia.java
+javac -encoding UTF-8 -d out src/CalculoMedia.java
 java -cp out CalculoMedia
 ```
 
@@ -99,6 +100,7 @@ Cenários verificados:
 | `10`, `10`, `10`, `10` | `Média aritmética: 10,00` |
 | `0`, `0`, `0`, `0,1` | `Média aritmética: 0,03` |
 | `abc`, vazio, `11`, `-1`, depois `7`, `8`, `6`, `9` | Quatro recusas e `Média aritmética: 7,50` |
+| `7d` ou `0x1p3` | Recusado, e a nota é pedida de novo |
 | Só `7` e `8` | Mensagem de entrada encerrada, sem média |
 
 ## Organização do código
@@ -111,6 +113,15 @@ Todo o código está em [src/CalculoMedia.java](src/CalculoMedia.java).
 | Leitura e validação de cada nota | `lerNota` |
 | Cálculo da média aritmética | `calcularMedia` |
 | Quantidade de notas e limites aceitos | Constantes `QUANTIDADE_DE_NOTAS`, `NOTA_MINIMA` e `NOTA_MAXIMA` |
+
+## Melhorias aplicadas
+
+Correções feitas depois da primeira versão:
+
+| Melhoria | Antes | Agora |
+|---|---|---|
+| Versões do Java | Só compilava a partir do Java 19 | Compila a partir do Java 11 |
+| Formato da nota | Textos como `7d` e `0x1p3` eram aceitos como números | Só números comuns são aceitos, como `7`, `8,5` ou `8.5` |
 
 ## Limites do projeto
 
